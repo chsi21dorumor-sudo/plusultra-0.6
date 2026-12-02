@@ -7,6 +7,8 @@ import com.plusultra.core.ModEntities;
 import com.plusultra.entity.HeroEntity;
 import com.plusultra.core.ModParticles;
 import com.plusultra.entity.VillainEntity.Kind;
+import java.util.Map;
+import java.util.function.Supplier;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
@@ -33,6 +35,10 @@ public final class ClientModEvents {
         event.registerSpriteSet(ModParticles.FEATHER.get(), sprites -> { FxSprites.FEATHER = sprites; return SPRITE_ONLY; });
         event.registerSpriteSet(ModParticles.TAPE.get(), sprites -> { FxSprites.TAPE = sprites; return SPRITE_ONLY; });
         event.registerSpriteSet(ModParticles.PUFF.get(), sprites -> { FxSprites.PUFF = sprites; return SPRITE_ONLY; });
+        for (Map.Entry<String, Supplier<SimpleParticleType>> entry : ModParticles.MHC.entrySet()) {
+            String family = entry.getKey();
+            event.registerSpriteSet(entry.getValue().get(), sprites -> { FxSprites.FAMILY.put(family, sprites); return SPRITE_ONLY; });
+        }
     }
 
     @SubscribeEvent
@@ -41,6 +47,7 @@ public final class ClientModEvents {
         event.register(ClientKeys.TALENTS);
         event.register(ClientKeys.SWAP);
         event.register(ClientKeys.FUSION);
+        event.register(ClientKeys.PAGE);
     }
 
     @SubscribeEvent

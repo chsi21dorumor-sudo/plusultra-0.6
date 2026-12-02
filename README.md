@@ -186,3 +186,34 @@ independent reference (138,936 vertices, 0 differences), and the reference was c
 * `GeoCostume.render` - `VertexConsumer.addVertex(Pose, ...)` / `setNormal(Pose, ...)` overloads
 * `ModArmor.COSTUME` - `ArmorMaterial` constructor (copied from the working Hero Costume)
 * `HeroEntity.finalizeSpawn` - signature
+
+## v0.7 additions: 9 abilities per Quirk, 10 new Quirks, My Hero Craft effects
+
+**Ability pages.** Every Quirk now has **9 abilities in 3 pages of 3**. Z / X / C use the current page; **R**
+switches page (1 -> 2 -> 3). The HUD shows the current page, with icons, cooldown sweep and a lock for abilities you
+have not unlocked yet. Unlock levels: page 1 = 1 / 1 / 5, page 2 = 7 / 9 / 11, page 3 = 13 / 15 / 17. The third
+ability of every page is a Plus Ultra move. Each Quirk and the fused Quirk keep their own cooldowns, and the
+Fusion Strike still uses the first two abilities of both Quirks.
+
+**Default max level is now 20.** Existing worlds keep their old config file: edit
+`config/plusultra-common.toml` and set `maxLevel = 20` (or delete the file) or pages 2 and 3 can never unlock.
+`/plusultra level set <player> <n>` jumps straight to a level for testing.
+
+**24 Quirks, 216 abilities.** New Quirks: Fa Jin, All For One, Gearshift, Decay, Overhaul, New Order
+(canon) and Bone, Plant, Star, Time (original). The 14 older Quirks each gained 6 abilities.
+
+**Archetypes.** Abilities 4-9 of the old Quirks and all of the new ones are built from `quirk/Arche`:
+`proj`, `cone`, `nova`, `punch`, `dash`, `slam`, `buff`, `heal`, `pull`, `field`, `blink`, `beam`, `mark`, `recall`.
+One ability is one line, e.g. `nova(Vis.BLAST, 9, 30, 0xFFD700, ModSounds.FLASHBANG_RING, 3.5)`.
+Time has a Temporal Anchor (`mark`) and Rewind (`recall`).
+
+**My Hero Craft effects.** Every ability uses My Hero Craft icons and sounds, and 12 of its animated particle
+families (bomb, flame, punch, thunder, voice, zangeki, hokai, gas, hibana, cluster, light, smoke) are layered on top of
+the animations by visual style (`FxType.MHC_FX`, `quirk/Mhc`). The explosion, smash, lightning and flame animations use
+them too. Decay uses the crumbling-dust frames.
+
+### Likely compile fixes (this version has not been built yet)
+
+* `ClientModEvents.particles` - the per-family `registerSpriteSet` loop
+* `FxParticle.animate` - `setSpriteFromAge`
+* `QuirkHud` - the page row block (uses `ClientKeys.PAGE`)

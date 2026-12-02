@@ -9,8 +9,9 @@ listed below, or get permission from the original authors.
 
 | What | Where in this project | Original |
 |---|---|---|
-| 27 ability sound effects | `assets/plusultra/sounds/*.ogg`, `sounds.json` | `assets/mhc/sounds/` |
-| 42 ability icons + fusion + swap icon | `assets/plusultra/textures/gui/ability/*.png` | `assets/mhc/textures/gui/icon/kosei_*.png` |
+| 49 ability sound effects | `assets/plusultra/sounds/*.ogg`, `sounds.json` | `assets/mhc/sounds/` |
+| 216 ability icons + fusion + swap icon | `assets/plusultra/textures/gui/ability/*.png` | `assets/mhc/textures/gui/icon/kosei_*.png` |
+| 12 animated effect families (104 frames: bomb, flame, punch, thunder, voice, zangeki, hokai, gas, hibana, cluster, light, smoke) | `assets/plusultra/textures/particle/mhc_*.png`, `assets/plusultra/particles/mhc_*.json` | `assets/mhc/textures/particle/` (large frames shrunk) |
 | 76 costume 3D models + 65 costume textures | `assets/plusultra/costume/*.geo.json`, `assets/plusultra/textures/costume/*.png`, `costume/sets.json` | `assets/mhc/geo/costume_*.geo.json`, `assets/mhc/textures/armor/` |
 | 4 costume item icons | `assets/plusultra/textures/item/costume_*.png` | `assets/mhc/textures/item/costume_bakugo_ver1_*.png` |
 | 5 hero skins + All For One skin | `assets/plusultra/textures/entity/hero_*.png`, `all_for_one.png` | `assets/mhc/textures/student/`, `pro/`, `villan/` |
